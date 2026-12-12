@@ -21,7 +21,7 @@ test('Start lässt den Timer herunterzählen', () => {
 
 test('Überspringen wechselt nach dem Fokus in die kurze Pause', () => {
   render(<App />);
-  fireEvent.click(screen.getByText('Überspringen'));
+  fireEvent.click(screen.getByText('Weiter'));
   expect(screen.getByRole('timer')).toHaveTextContent('05:00');
-  expect(screen.getByText('1 Fokus-Runde geschafft')).toBeInTheDocument();
+  expect(screen.getByText('1 Runde geschafft')).toBeInTheDocument();
 });
