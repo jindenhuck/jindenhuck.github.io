@@ -1,15 +1,30 @@
 {
   "files": {
-    "main.css": "./static/css/main.4eebd29a.css",
-    "main.js": "./static/js/main.69d6bce8.js",
+    "main.css": "./static/css/main.46c0100c.css",
+    "main.js": "./static/js/main.a1e0bfaa.js",
     "static/js/453.b7f7f1bb.chunk.js": "./static/js/453.b7f7f1bb.chunk.js",
+    "static/media/runde_1.gif": "./static/media/runde_1.97f6e635b856360fc126.gif",
+    "static/media/runde_2.gif": "./static/media/runde_2.2252396e778cbf58f8b5.gif",
+    "static/media/runde_3.gif": "./static/media/runde_3.7d97ab99b7d71ba1a37d.gif",
+    "static/media/runde_0.gif": "./static/media/runde_0.77584997bfb406516de3.gif",
+    "static/media/runde_4.gif": "./static/media/runde_4.22de23465cedc4cbc455.gif",
+    "static/media/press-start-2p-latin-400-normal.woff2": "./static/media/press-start-2p-latin-400-normal.78a190b9b6b23ec031c7.woff2",
+    "static/media/press-start-2p-latin-ext-400-normal.woff2": "./static/media/press-start-2p-latin-ext-400-normal.6a54f343f596a9b0386c.woff2",
+    "static/media/press-start-2p-cyrillic-400-normal.woff2": "./static/media/press-start-2p-cyrillic-400-normal.57403bd67cfb28b325ba.woff2",
+    "static/media/press-start-2p-cyrillic-ext-400-normal.woff2": "./static/media/press-start-2p-cyrillic-ext-400-normal.82ece550d0bd0abb9ca1.woff2",
+    "static/media/press-start-2p-greek-400-normal.woff2": "./static/media/press-start-2p-greek-400-normal.3293ea2718c28b6c8144.woff2",
+    "static/media/press-start-2p-latin-400-normal.woff": "./static/media/press-start-2p-latin-400-normal.2055b3eaabd0b5caf11f.woff",
+    "static/media/press-start-2p-latin-ext-400-normal.woff": "./static/media/press-start-2p-latin-ext-400-normal.52212d85c63138df40e1.woff",
+    "static/media/press-start-2p-cyrillic-400-normal.woff": "./static/media/press-start-2p-cyrillic-400-normal.69d6a53da502f70dc4ee.woff",
+    "static/media/press-start-2p-cyrillic-ext-400-normal.woff": "./static/media/press-start-2p-cyrillic-ext-400-normal.b9199c0c4c2d23185303.woff",
+    "static/media/press-start-2p-greek-400-normal.woff": "./static/media/press-start-2p-greek-400-normal.b1c8973ae8a3ba03333a.woff",
     "index.html": "./index.html",
-    "main.4eebd29a.css.map": "./static/css/main.4eebd29a.css.map",
-    "main.69d6bce8.js.map": "./static/js/main.69d6bce8.js.map",
+    "main.46c0100c.css.map": "./static/css/main.46c0100c.css.map",
+    "main.a1e0bfaa.js.map": "./static/js/main.a1e0bfaa.js.map",
     "453.b7f7f1bb.chunk.js.map": "./static/js/453.b7f7f1bb.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.4eebd29a.css",
-    "static/js/main.69d6bce8.js"
+    "static/css/main.46c0100c.css",
+    "static/js/main.a1e0bfaa.js"
   ]
 }

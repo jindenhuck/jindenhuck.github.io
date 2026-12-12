@@ -1,5 +1,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import '@fontsource/press-start-2p';
 import './App.css';
+import runde0 from './assets/runde_0.gif';
+import runde1 from './assets/runde_1.gif';
+import runde2 from './assets/runde_2.gif';
+import runde3 from './assets/runde_3.gif';
+import runde4 from './assets/runde_4.gif';
+
+// Bilder mit 0–4 Tomaten auf der Fensterbank
+const SCENES = [runde0, runde1, runde2, runde3, runde4];
+
+// Alle Bilder vorladen, damit der Wechsel nach einer Runde nicht flackert
+SCENES.forEach((src) => {
+  const img = new Image();
+  img.src = src;
+});
 
 // Dauer der Phasen in Minuten
 const MODES = {
@@ -125,17 +140,18 @@ function App() {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  const total = secondsFor(mode);
-  const progress = 1 - secondsLeft / total;
-  const radius = 120;
-  const circumference = 2 * Math.PI * radius;
+  // Tomaten auf der Fensterbank: geschaffte Runden im aktuellen 4er-Block.
+  // In der langen Pause bleiben alle vier sichtbar.
   const roundInCycle = completedFocus % ROUNDS_UNTIL_LONG_BREAK;
+  const tomatoes =
+    mode === 'long' && completedFocus > 0 && roundInCycle === 0
+      ? ROUNDS_UNTIL_LONG_BREAK
+      : roundInCycle;
+  const progress = 1 - secondsLeft / secondsFor(mode);
 
   return (
     <div className={`App mode-${mode}`}>
-      <main className="card">
-        <h1>jomodoro</h1>
-
+      <main className="frame">
         <nav className="tabs" aria-label="Phase wählen">
           {Object.entries(MODES).map(([key, { label }]) => (
             <button
@@ -148,55 +164,46 @@ function App() {
           ))}
         </nav>
 
-        <div className="timer">
-          <svg viewBox="0 0 280 280" className="ring" aria-hidden="true">
-            <circle className="ring-track" cx="140" cy="140" r={radius} />
-            <circle
-              className="ring-progress"
-              cx="140"
-              cy="140"
-              r={radius}
-              strokeDasharray={circumference}
-              strokeDashoffset={circumference * (1 - progress)}
-            />
-          </svg>
-          <div className="time" role="timer" aria-live="off">
-            {formatTime(secondsLeft)}
+        <div className="scene">
+          <img
+            src={SCENES[tomatoes]}
+            className="scene-img"
+            alt={`Gemütliches Zimmer bei Nacht, ${tomatoes} von ${ROUNDS_UNTIL_LONG_BREAK} Tomaten auf der Fensterbank`}
+          />
+          <h1 className="title">jomodoro</h1>
+          <div className="display">
+            <div className="phase-label">{MODES[mode].label}</div>
+            <div className="time" role="timer" aria-live="off">
+              {formatTime(secondsLeft)}
+            </div>
+            <div className="bar" aria-hidden="true">
+              <div className="bar-fill" style={{ width: `${progress * 100}%` }} />
+            </div>
           </div>
-          <div className="phase-label">{MODES[mode].label}</div>
         </div>
 
         <div className="controls">
-          <button className="button secondary" onClick={reset}>
-            Zurücksetzen
+          <button className="button secondary" onClick={reset} title="Zurücksetzen (R)">
+            Reset
           </button>
-          <button className="button primary" onClick={toggle}>
+          <button className="button primary" onClick={toggle} title="Start/Pause (Leertaste)">
             {running ? 'Pause' : 'Start'}
           </button>
-          <button className="button secondary" onClick={() => finishPhase(false)}>
-            Überspringen
+          <button className="button secondary" onClick={() => finishPhase(false)} title="Überspringen">
+            Weiter
           </button>
         </div>
 
-        <div className="rounds">
-          <div className="dots" aria-label={`Runde ${roundInCycle + 1} von ${ROUNDS_UNTIL_LONG_BREAK}`}>
-            {Array.from({ length: ROUNDS_UNTIL_LONG_BREAK }, (_, i) => (
-              <span key={i} className={`dot ${i < roundInCycle ? 'filled' : ''}`} />
-            ))}
-          </div>
-          <p>
-            <span>
-              {completedFocus} Fokus-{completedFocus === 1 ? 'Runde' : 'Runden'} geschafft
-            </span>
-            {completedFocus > 0 && (
-              <button className="link" onClick={resetAll}>
-                neu anfangen
-              </button>
-            )}
-          </p>
-        </div>
-
-        <p className="hint">Leertaste: Start/Pause · R: Zurücksetzen</p>
+        <p className="rounds">
+          <span>
+            {completedFocus} {completedFocus === 1 ? 'Runde' : 'Runden'} geschafft
+          </span>
+          {completedFocus > 0 && (
+            <button className="link" onClick={resetAll}>
+              neu anfangen
+            </button>
+          )}
+        </p>
       </main>
     </div>
   );
