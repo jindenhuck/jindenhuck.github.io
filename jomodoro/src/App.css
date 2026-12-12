@@ -296,13 +296,3 @@ button:focus-visible {
   accent-color: var(--accent);
   cursor: pointer;
 }
-
-.radio-credit {
-  flex: none;
-  font-size: 0.7em;
-  color: #a99cc4;
-}
-
-.radio-credit:hover {
-  color: var(--cream);
-}

@@ -1,28 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-
-// Werbefreie Internet-Radiosender von SomaFM (https://somafm.com).
-// Die Streams dürfen in eigene Player eingebunden werden, SomaFM bittet
-// nur um einen Hinweis bzw. Link – der steht im Player.
-const STATIONS = [
-  {
-    name: 'Fluid',
-    info: 'Instrumental Hip-Hop',
-    url: 'https://ice2.somafm.com/fluid-128-mp3',
-    page: 'https://somafm.com/fluid/',
-  },
-  {
-    name: 'Groove Salad',
-    info: 'Chill & Downtempo',
-    url: 'https://ice2.somafm.com/groovesalad-128-mp3',
-    page: 'https://somafm.com/groovesalad/',
-  },
-  {
-    name: 'Drone Zone',
-    info: 'Ambient zum Abtauchen',
-    url: 'https://ice2.somafm.com/dronezone-128-mp3',
-    page: 'https://somafm.com/dronezone/',
-  },
-];
+import { LofiPlayer, STATIONS } from './lofi';
 
 const STORAGE_KEY = 'jomodoro-radio';
 
@@ -40,11 +17,11 @@ function loadSettings() {
 
 function Radio() {
   const [{ station, volume }, setSettings] = useState(loadSettings);
-  // idle | loading | playing | error
+  // idle | playing | error
   const [status, setStatus] = useState('idle');
-  const audioRef = useRef(null);
+  const playerRef = useRef(null);
 
-  // Lautstärke und Sender merken
+  // Sender und Lautstärke merken
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ station, volume }));
@@ -54,75 +31,60 @@ function Radio() {
   }, [station, volume]);
 
   useEffect(() => {
-    if (audioRef.current) audioRef.current.volume = volume;
+    playerRef.current?.setVolume(volume);
   }, [volume]);
 
-  // Beim Schließen der Seite den Stream sauber beenden
-  useEffect(() => () => audioRef.current?.pause(), []);
+  // Beim Schließen der Seite die Musik beenden
+  useEffect(() => () => playerRef.current?.stop(), []);
 
-  const play = (index) => {
-    let audio = audioRef.current;
-    if (!audio) {
-      audio = new Audio();
-      audio.preload = 'none';
-      audio.addEventListener('playing', () => setStatus('playing'));
-      audio.addEventListener('waiting', () => setStatus('loading'));
-      audio.addEventListener('error', () => setStatus('error'));
-      audioRef.current = audio;
+  const play = () => {
+    try {
+      if (!playerRef.current) playerRef.current = new LofiPlayer();
+      playerRef.current.volume = volume;
+      playerRef.current.start(STATIONS[station]);
+      setStatus('playing');
+    } catch (e) {
+      setStatus('error');
     }
-    audio.volume = volume;
-    // Live-Stream: immer frisch verbinden, damit es nach einer Pause "live" weitergeht
-    audio.src = STATIONS[index].url;
-    setStatus('loading');
-    audio.play().catch(() => setStatus('error'));
   };
 
   const stop = () => {
-    const audio = audioRef.current;
-    if (audio) {
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
-    }
+    playerRef.current?.stop();
     setStatus('idle');
   };
 
-  const isOn = status === 'playing' || status === 'loading';
+  const isOn = status === 'playing';
 
-  const togglePlay = () => (isOn ? stop() : play(station));
+  const togglePlay = () => (isOn ? stop() : play());
 
   const nextStation = () => {
     const next = (station + 1) % STATIONS.length;
     setSettings((s) => ({ ...s, station: next }));
-    if (isOn) play(next);
+    if (isOn) playerRef.current.setStation(STATIONS[next]);
   };
 
   const current = STATIONS[station];
-  const statusText = {
-    idle: current.info,
-    loading: 'verbinde …',
-    playing: current.info,
-    error: 'nicht erreichbar',
-  }[status];
 
   return (
     <section className={`radio ${status}`} aria-label="Lofi-Radio">
       <button
         className="radio-play"
         onClick={togglePlay}
-        title={isOn ? 'Radio aus (M)' : 'Radio an (M)'}
-        aria-label={isOn ? 'Radio ausschalten' : 'Radio einschalten'}
+        title={isOn ? 'Musik aus (M)' : 'Musik an (M)'}
+        aria-label={isOn ? 'Musik ausschalten' : 'Musik einschalten'}
         data-radio-toggle
       >
         {isOn ? '❚❚' : '▶'}
       </button>
 
-      <button className="radio-station" onClick={nextStation} title="Nächster Sender">
+      <button className="radio-station" onClick={nextStation} title="Nächste Stimmung">
         <span className="radio-name">
-          {status === 'playing' && <span className="radio-eq" aria-hidden="true" />}
+          {isOn && <span className="radio-eq" aria-hidden="true" />}
           {current.name}
         </span>
-        <span className="radio-info">{statusText}</span>
+        <span className="radio-info">
+          {status === 'error' ? 'Browser unterstützt kein Web Audio' : current.info}
+        </span>
       </button>
 
       <input
@@ -136,16 +98,6 @@ function Radio() {
         aria-label="Lautstärke"
         title="Lautstärke"
       />
-
-      <a
-        className="radio-credit"
-        href={current.page}
-        target="_blank"
-        rel="noopener noreferrer"
-        title={`${current.name} auf SomaFM`}
-      >
-        SomaFM
-      </a>
     </section>
   );
 }
