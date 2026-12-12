@@ -125,7 +125,27 @@ function App() {
     switchTo('focus');
   };
 
-  // Tastatur: Leertaste = Start/Pause, R = Zurücksetzen
+  // Echter Browser-Vollbildmodus (nicht überall verfügbar, z. B. nicht auf dem iPhone)
+  const canFullscreen =
+    typeof document !== 'undefined' && !!document.documentElement.requestFullscreen;
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+
+  const toggleFullscreen = () => {
+    if (!canFullscreen) return;
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    } else {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  };
+
+  // Tastatur: Leertaste = Start/Pause, R = Zurücksetzen, F = Vollbild
   useEffect(() => {
     const onKey = (e) => {
       if (e.target.tagName === 'BUTTON' || e.repeat) return;
@@ -134,6 +154,8 @@ function App() {
         toggle();
       } else if (e.key === 'r' || e.key === 'R') {
         reset();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -151,7 +173,16 @@ function App() {
 
   return (
     <div className={`App mode-${mode}`}>
-      <main className="frame">
+      {/* Bühne im Bildformat 9:16, immer bildschirmhoch. Auf schmalen Handys
+          wird seitlich etwas abgeschnitten, auf breiten Bildschirmen setzt der
+          Hintergrund das Zimmer nach links und rechts fort. */}
+      <main className="stage">
+        <img
+          src={SCENES[tomatoes]}
+          className="scene-img"
+          alt={`Gemütliches Zimmer bei Nacht, ${tomatoes} von ${ROUNDS_UNTIL_LONG_BREAK} Tomaten auf der Fensterbank`}
+        />
+
         <nav className="tabs" aria-label="Phase wählen">
           {Object.entries(MODES).map(([key, { label }]) => (
             <button
@@ -162,49 +193,52 @@ function App() {
               {label}
             </button>
           ))}
-        </nav>
-
-        <div className="scene">
-          <img
-            src={SCENES[tomatoes]}
-            className="scene-img"
-            alt={`Gemütliches Zimmer bei Nacht, ${tomatoes} von ${ROUNDS_UNTIL_LONG_BREAK} Tomaten auf der Fensterbank`}
-          />
-          <h1 className="title">jomodoro</h1>
-          <div className="display">
-            <div className="phase-label">{MODES[mode].label}</div>
-            <div className="time" role="timer" aria-live="off">
-              {formatTime(secondsLeft)}
-            </div>
-            <div className="bar" aria-hidden="true">
-              <div className="bar-fill" style={{ width: `${progress * 100}%` }} />
-            </div>
-          </div>
-        </div>
-
-        <div className="controls">
-          <button className="button secondary" onClick={reset} title="Zurücksetzen (R)">
-            Reset
-          </button>
-          <button className="button primary" onClick={toggle} title="Start/Pause (Leertaste)">
-            {running ? 'Pause' : 'Start'}
-          </button>
-          <button className="button secondary" onClick={() => finishPhase(false)} title="Überspringen">
-            Weiter
-          </button>
-        </div>
-
-        <p className="rounds">
-          <span>
-            {completedFocus} {completedFocus === 1 ? 'Runde' : 'Runden'} geschafft
-          </span>
-          {completedFocus > 0 && (
-            <button className="link" onClick={resetAll}>
-              neu anfangen
+          {canFullscreen && (
+            <button
+              className="tab fullscreen-toggle"
+              onClick={toggleFullscreen}
+              title={isFullscreen ? 'Vollbild beenden (F)' : 'Vollbild (F)'}
+              aria-label={isFullscreen ? 'Vollbild beenden' : 'Vollbild'}
+            >
+              {isFullscreen ? '⤡' : '⤢'}
             </button>
           )}
-        </p>
+        </nav>
+
+        <div className="display">
+          <div className="phase-label">{MODES[mode].label}</div>
+          <div className="time" role="timer" aria-live="off">
+            {formatTime(secondsLeft)}
+          </div>
+          <div className="bar" aria-hidden="true">
+            <div className="bar-fill" style={{ width: `${progress * 100}%` }} />
+          </div>
+
+          <div className="controls">
+            <button className="button secondary" onClick={reset} title="Zurücksetzen (R)">
+              Reset
+            </button>
+            <button className="button primary" onClick={toggle} title="Start/Pause (Leertaste)">
+              {running ? 'Pause' : 'Start'}
+            </button>
+            <button className="button secondary" onClick={() => finishPhase(false)} title="Überspringen">
+              Weiter
+            </button>
+          </div>
+
+          <p className="rounds">
+            <span>
+              {completedFocus} {completedFocus === 1 ? 'Runde' : 'Runden'} geschafft
+            </span>
+            {completedFocus > 0 && (
+              <button className="link" onClick={resetAll}>
+                neu anfangen
+              </button>
+            )}
+          </p>
+        </div>
       </main>
+
     </div>
   );
 }
