@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import '@fontsource/press-start-2p';
 import './App.css';
+import Radio from './Radio';
 import runde0 from './assets/runde_0.gif';
 import runde1 from './assets/runde_1.gif';
 import runde2 from './assets/runde_2.gif';
@@ -148,7 +149,7 @@ function App() {
   // Tastatur: Leertaste = Start/Pause, R = Zurücksetzen, F = Vollbild
   useEffect(() => {
     const onKey = (e) => {
-      if (e.target.tagName === 'BUTTON' || e.repeat) return;
+      if (['BUTTON', 'INPUT', 'A'].includes(e.target.tagName) || e.repeat) return;
       if (e.code === 'Space') {
         e.preventDefault();
         toggle();
@@ -156,6 +157,8 @@ function App() {
         reset();
       } else if (e.key === 'f' || e.key === 'F') {
         toggleFullscreen();
+      } else if (e.key === 'm' || e.key === 'M') {
+        document.querySelector('[data-radio-toggle]')?.click();
       }
     };
     window.addEventListener('keydown', onKey);
@@ -204,6 +207,8 @@ function App() {
             </button>
           )}
         </nav>
+
+        <Radio />
 
         <div className="display">
           <div className="phase-label">{MODES[mode].label}</div>

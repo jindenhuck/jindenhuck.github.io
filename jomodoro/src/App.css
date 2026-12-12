@@ -197,3 +197,112 @@ button:focus-visible {
   outline: 3px solid var(--cream);
   outline-offset: 2px;
 }
+
+/* Lofi-Radio: schmale Leiste unter den Tabs, über dem oberen Fensterrahmen */
+.radio {
+  position: absolute;
+  top: 11.5cqw;
+  left: max(12%, calc((100% - 100vw) / 2 + 8px));
+  right: max(12%, calc((100% - 100vw) / 2 + 8px));
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  padding: 1.2cqw 1.6cqw;
+  background: rgba(27, 21, 44, 0.85);
+  box-shadow: inset 0 -0.8cqw 0 rgba(0, 0, 0, 0.35);
+  font-size: clamp(6px, 1.9cqw, 11px);
+}
+
+.radio button {
+  font: inherit;
+  color: var(--cream);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.radio-play {
+  flex: none;
+  width: 7cqw;
+  min-width: 24px;
+  aspect-ratio: 1;
+  padding: 0;
+  font-size: clamp(9px, 2.6cqw, 15px) !important;
+  background: var(--wood) !important;
+  box-shadow: inset 0 -0.7cqw 0 var(--wood-dark);
+}
+
+.radio.playing .radio-play,
+.radio.loading .radio-play {
+  background: var(--accent) !important;
+  box-shadow: inset 0 -0.7cqw 0 rgba(0, 0, 0, 0.3);
+}
+
+.radio-station {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqw;
+  padding: 0 !important;
+  text-align: left;
+}
+
+.radio-name,
+.radio-info {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.radio-info {
+  font-size: 0.8em;
+  color: #a99cc4;
+}
+
+.radio.error .radio-info {
+  color: var(--accent);
+}
+
+.radio-station:hover .radio-name {
+  text-decoration: underline;
+}
+
+/* Kleiner pulsierender Balken, solange Musik läuft */
+.radio-eq {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.8em;
+  margin-right: 0.6em;
+  background: var(--accent);
+  animation: radio-eq 0.9s steps(3) infinite alternate;
+  vertical-align: bottom;
+}
+
+@keyframes radio-eq {
+  from {
+    transform: scaleY(0.3);
+    transform-origin: bottom;
+  }
+  to {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+}
+
+.radio-volume {
+  flex: none;
+  width: 16cqw;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.radio-credit {
+  flex: none;
+  font-size: 0.7em;
+  color: #a99cc4;
+}
+
+.radio-credit:hover {
+  color: var(--cream);
+}
