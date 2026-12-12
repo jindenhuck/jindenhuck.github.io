@@ -149,8 +149,10 @@ function App() {
   // Tastatur: Leertaste = Start/Pause, R = Zurücksetzen, F = Vollbild
   useEffect(() => {
     const onKey = (e) => {
-      if (['BUTTON', 'INPUT', 'A'].includes(e.target.tagName) || e.repeat) return;
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
       if (e.code === 'Space') {
+        // Auf Knöpfen, Links und dem Regler macht die Leertaste schon selbst etwas
+        if (['BUTTON', 'INPUT', 'A'].includes(e.target.tagName)) return;
         e.preventDefault();
         toggle();
       } else if (e.key === 'r' || e.key === 'R') {

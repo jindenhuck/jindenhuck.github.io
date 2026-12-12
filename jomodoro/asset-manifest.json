@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "./static/css/main.01b90a6d.css",
-    "main.js": "./static/js/main.5f71311f.js",
+    "main.css": "./static/css/main.cbcb298a.css",
+    "main.js": "./static/js/main.c9d59d34.js",
     "static/js/453.b7f7f1bb.chunk.js": "./static/js/453.b7f7f1bb.chunk.js",
     "static/media/runde_1.gif": "./static/media/runde_1.97f6e635b856360fc126.gif",
     "static/media/runde_2.gif": "./static/media/runde_2.2252396e778cbf58f8b5.gif",
@@ -19,12 +19,12 @@
     "static/media/press-start-2p-cyrillic-ext-400-normal.woff": "./static/media/press-start-2p-cyrillic-ext-400-normal.b9199c0c4c2d23185303.woff",
     "static/media/press-start-2p-greek-400-normal.woff": "./static/media/press-start-2p-greek-400-normal.b1c8973ae8a3ba03333a.woff",
     "index.html": "./index.html",
-    "main.01b90a6d.css.map": "./static/css/main.01b90a6d.css.map",
-    "main.5f71311f.js.map": "./static/js/main.5f71311f.js.map",
+    "main.cbcb298a.css.map": "./static/css/main.cbcb298a.css.map",
+    "main.c9d59d34.js.map": "./static/js/main.c9d59d34.js.map",
     "453.b7f7f1bb.chunk.js.map": "./static/js/453.b7f7f1bb.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.01b90a6d.css",
-    "static/js/main.5f71311f.js"
+    "static/css/main.cbcb298a.css",
+    "static/js/main.c9d59d34.js"
   ]
 }
